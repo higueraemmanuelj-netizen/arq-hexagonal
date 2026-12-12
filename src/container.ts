@@ -19,12 +19,30 @@ import { AuthController } from "./core/auth/infrastructure/adapters/input/contro
 import { UserRoute } from "./core/user/infrastructure/adapters/input/routes/user.route";
 import { AuthRoute } from "./core/auth/infrastructure/adapters/input/routes/auth.route";
 import { envConfig } from "./common/infrastructure/config/env.config";
+import { InMemoryEmployeeRepository } from './employees/infrastructure/adapters/output/persistence/in-memory/in-memory-employee.repository';
+import { InMemoryCustomerRepository } from "./customers/infrastructure/adapters/output/persistence/in-memory/in-memory-customer.repository";
+import { CreateCustomerUseCase } from './customers/application/uses-cases/create-customer.use-case';
+import { UpdateCustomerUseCase } from "./customers/application/uses-cases/update-customer.use-case";
+import { DeleteCustomerUseCase } from "./customers/application/uses-cases/delete-customer.use-case";
+import { FindOneByIDCustomerUseCase } from './customers/application/uses-cases/find-one-by-id-customer.use-case';
+import { FindAllCustomersUseCase} from "./customers/application/uses-cases/find-all-customer.use-case";
+import { CreateEmployeeUseCase } from "./employees/application/uses-case/create-employees.use-case";
+import { UpdateEmployeeUseCase } from "./employees/application/uses-case/update-employees.use-case";
+import { DeleteEmployeeUseCase } from "./employees/application/uses-case/delete-employees.use-case";
+import { FindOneEmployeeByIdUseCase } from "./employees/application/uses-case/find-one-employees-by-id.use-case";
+import { FindAllEmployeesUseCase } from "./employees/application/uses-case/find-all-employees.use-case";
+import { CustomerController } from "./customers/infrastructure/adapters/input/controllers/customer.controller";
+import { EmployeeController } from "./employees/infrastructure/adapters/input/controllers/employee.controller";
+import { CustomerRoute } from "./customers/infrastructure/adapters/input/routes/customer.route";
+import { EmployeeRoute } from "./employees/infrastructure/adapters/input/routes/employee.route";
 
 
 const httpErrorHandler = new HttpErrorHandler();
 
 const inMemoryUserRepository = new InMemoryUserRepository()
 const mongoUserRepository = new MongoUserRepository()
+const inMemoryEmployeeRepository = new InMemoryEmployeeRepository ()
+const inMemoryCustomerRepository = new InMemoryCustomerRepository ()
 
 const bcryptPasswordHasherAdapter = new BcryptPasswordHasherAdapter(envConfig.saltRound);
 const jwtGenerateAdapter = new JwtGenerateAdapter(envConfig.jwtSecret);
@@ -40,6 +58,23 @@ const findAllUsersUseCase = new FindAllUsersUseCase(mongoUserRepository);
 //* Use Case (Auth)
 const signInUseCase = new SignInUseCase(mongoUserRepository, bcryptPasswordHasherAdapter, jwtGenerateAdapter)
 const signUpUseCase = new SignUpUseCase(mongoUserRepository, bcryptPasswordHasherAdapter)
+
+
+//* Use Case (Employee)
+const createEmployeeUseCase = new CreateEmployeeUseCase(inMemoryEmployeeRepository);
+const updateEmployeeUseCase = new UpdateEmployeeUseCase (inMemoryEmployeeRepository);
+const deleteEmployeeUseCase = new DeleteEmployeeUseCase (inMemoryEmployeeRepository);
+const findOneByIDEmployeeUseCase = new FindOneEmployeeByIdUseCase (inMemoryEmployeeRepository);
+const findAllEmployessUseCase = new FindAllEmployeesUseCase (inMemoryEmployeeRepository);
+
+
+//* Use Case (Customer)
+const createCustomerUseCase = new CreateCustomerUseCase(inMemoryCustomerRepository);
+const updateCustomerUseCase = new UpdateCustomerUseCase (inMemoryCustomerRepository);
+const deleteCustomerUseCase = new DeleteCustomerUseCase(inMemoryCustomerRepository);
+const findOneByIDCustomerUseCase = new FindOneByIDCustomerUseCase (inMemoryCustomerRepository);
+const findAllCustomersUseCase = new FindAllCustomersUseCase(inMemoryCustomerRepository);
+
 
 
 //* Controllers (User)
@@ -59,13 +94,41 @@ const authController = new AuthController(
     httpErrorHandler
 )
 
+
+//* Controllers (Employee)
+const employeeController = new EmployeeController(
+    createEmployeeUseCase,
+    updateEmployeeUseCase,
+    deleteEmployeeUseCase,
+    findOneByIDEmployeeUseCase,
+    findAllEmployessUseCase
+    
+)
+
+//* Controllers (Customer)
+const customerController = new CustomerController(
+    createCustomerUseCase,
+    updateCustomerUseCase,
+    deleteCustomerUseCase,
+    findOneByIDCustomerUseCase,
+    findAllCustomersUseCase
+
+)
+
 //* Routes (User)
 const userRoute = new UserRoute(userController);
 
 //* Routes (Auth)
 const authRoute = new AuthRoute(authController);
 
-const factory = new FactoryRoute(userRoute, authRoute);
+
+//* Routes (Employee)
+const employeeRoute = new EmployeeRoute (employeeController);
+
+//* Routes (Customer)
+const customerRoute = new CustomerRoute(customerController);
+
+const factory = new FactoryRoute(userRoute, authRoute, employeeRoute, customerRoute);
 
 export const mongoConfig = new MongoConfig({
     uri: envConfig.mongoUri,

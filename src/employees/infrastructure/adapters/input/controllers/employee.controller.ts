@@ -1,5 +1,4 @@
 import { PaginationRequest } from "../../../../../common/application/dtos/requests/pagination.request";
-import { HttpErrorHandler } from "../../../../../common/infrastructure/adapters/input/handlers/http-error.handler";
 import { CreateEmployeesRequest } from "../../../../application/dtos/requests/create-employees.request";
 import { UpdateEmployeesRequest } from '../../../../application/dtos/requests/update-employees.request';
 import { CreateEmployeeUseCase } from "../../../../application/uses-case/create-employees.use-case";
@@ -17,7 +16,6 @@ export class EmployeeController {
         private readonly deleteEmployeeUseCase: DeleteEmployeeUseCase,
         private readonly findOneEmployeeByIdUseCase: FindOneEmployeeByIdUseCase,
         private readonly findAllEmployeesUseCase: FindAllEmployeesUseCase,
-        private readonly httpErrorHandler: HttpErrorHandler,
     ) { }
 
     create = (req: Request, res: Response) => {

@@ -10,7 +10,7 @@ import { EmployeesId } from "../../../../../domain/value-objects/employes-id";
 import { PaginationCommand } from '../../../../../../common/domain/commands/pagination.command';
 import { UpdateEmployeesCommand } from '../../../../../domain/commands/update-employees.command';
 
-export class InMemoryUserRepository implements EmployeesRepositoryPort {
+export class InMemoryEmployeeRepository implements EmployeesRepositoryPort {
 
     private employees: Employees[] = []
 

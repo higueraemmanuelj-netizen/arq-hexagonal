@@ -26,9 +26,7 @@ export class FindAllEmployeesUseCase implements UseCase {
 
         if (!employees) throw new Error("Empleados no existe");
 
-        return employees.map((employee) => {
-            const { ...data} = employee.mapToPrimitive()
-            return data
-        });
+        return employees.map ((employee)=> employee.mapToPrimitive ());
     }
-}
+    }
+
