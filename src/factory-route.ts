@@ -3,6 +3,7 @@ import { UserRoute } from "./core/user/infrastructure/adapters/input/routes/user
 import { AuthRoute } from "./core/auth/infrastructure/adapters/input/routes/auth.route";
 import { EmployeeRoute } from './employees/infrastructure/adapters/input/routes/employee.route';
 import { CustomerRoute } from './customers/infrastructure/adapters/input/routes/customer.route';
+import { SupplierRoute } from './supplier/infrastructure/adapters/input/routes/supplier.route';
 
 export class FactoryRoute {
     constructor(
@@ -10,6 +11,7 @@ export class FactoryRoute {
         private readonly authRoute: AuthRoute,
         private readonly employeeRoute: EmployeeRoute,
          private readonly customerRoute: CustomerRoute,
+         private readonly supplierRoute: SupplierRoute
 
     ) {}
 
@@ -20,6 +22,7 @@ export class FactoryRoute {
         router.use("/auth", this.authRoute.router);
         router.use("/employees", this.employeeRoute.router);
         router.use("/customers", this.customerRoute.router);
+        router.use("/suppliers", this.supplierRoute.router)
         
         
         return router;
